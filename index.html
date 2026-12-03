@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dual-Brand Digital Blueprint &amp; Estimate | Beds To Go &amp; Billion Brothers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="preloader-active">
+
+  <!-- ======================================================================
+       OPENING PRELOADER: 150-FRAME VIDEO SEQUENCE RENDERED ON CANVAS
+       ====================================================================== -->
+  <div id="preloader" class="preloader" role="dialog" aria-modal="true" aria-label="Proposal Loading Animation">
+    <canvas id="loaderCanvas" class="preloader__canvas" aria-label="Beds To Go and Billion Brothers Loading Video"></canvas>
+    <button id="skipPreloader" class="preloader__skip" type="button">Skip Intro &rarr;</button>
+
+    <div class="preloader__hud">
+      <div id="preloaderStatus" class="preloader__status">Loading Dual-Brand Intro...</div>
+      <div class="preloader__bar">
+        <div id="preloaderBarFill" class="preloader__bar-fill"></div>
+      </div>
+      <div id="preloaderPercent" class="preloader__percent">0%</div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       STICKY NAVIGATION + RESPONSIVE MOBILE/TABLET BURGER DRAWER
+       ====================================================================== -->
+  <header id="siteHeader" class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-lockup" aria-label="Dual-Brand Proposal Home">
+        <span class="brand-lockup__emblem" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 68 68" fill="none">
+            <path d="M12 34 L34 14 L56 34" stroke="#C9A24B" stroke-width="3" stroke-linecap="round" />
+            <path d="M21 27 C30 26 35 31 39 35 C44 34 49 36 53 37 C47 38 42 38 38 41 C32 45 24 47 19 47 C26 44 31 41 34 38 C31 33 26 29 21 27 Z" fill="#F4EEE3" />
+          </svg>
+        </span>
+        <span class="brand-lockup__text">
+          <span class="brand-lockup__title">Beds To Go &amp; Billion Brothers</span>
+          <span class="brand-lockup__sub">Project Spec &amp; Cost Proposal</span>
+        </span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Primary Navigation">
+        <a href="#specifications" class="nav-link">Specs</a>
+        <a href="#video-engine" class="nav-link">Video &amp; AI</a>
+        <a href="#scroll-guide" class="nav-link">How Estimates Work</a>
+        <a href="#estimates" class="nav-link">2 Separate Estimates</a>
+        <a href="#roadmap" class="nav-link">Phases</a>
+        <a href="#guardrails" class="nav-link">Guardrails</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#estimates" class="btn btn--primary btn--sm header-desktop-cta">View Both Estimates</a>
+        <button id="burgerBtn" class="burger-btn" type="button" aria-label="Open Navigation Menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <span class="burger-btn__line"></span>
+          <span class="burger-btn__line"></span>
+          <span class="burger-btn__line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="drawerBackdrop" class="drawer-backdrop" aria-hidden="true"></div>
+  <aside id="mobileDrawer" class="mobile-drawer" aria-label="Mobile and Tablet Menu" aria-hidden="true">
+    <div>
+      <div class="mobile-drawer__head">
+        <span class="mobile-drawer__title">Proposal Navigation</span>
+        <button id="closeDrawerBtn" class="mobile-drawer__close" type="button" aria-label="Close Menu">&times;</button>
+      </div>
+      <nav class="mobile-drawer__nav">
+        <a href="#top" class="mobile-drawer__link">Dual-Brand Overview <span>&rarr;</span></a>
+        <a href="#specifications" class="mobile-drawer__link">Website &amp; Marketing Specs <span>&rarr;</span></a>
+        <a href="#video-engine" class="mobile-drawer__link">Product Video &amp; AI Engine <span>&rarr;</span></a>
+        <a href="#scroll-guide" class="mobile-drawer__link">How the 2 Estimates Differ <span>&rarr;</span></a>
+        <a href="#estimates" class="mobile-drawer__link">Interactive Cost Estimates <span>&rarr;</span></a>
+        <a href="#roadmap" class="mobile-drawer__link">Phased Delivery Roadmap <span>&rarr;</span></a>
+        <a href="#guardrails" class="mobile-drawer__link">Exclusions &amp; Guardrails <span>&rarr;</span></a>
+      </nav>
+    </div>
+    <div class="mobile-drawer__foot">
+      <div style="font-size: 0.78rem; color: rgba(244,238,227,0.7);">York, PA Retail Hub &middot; 377 W Market St</div>
+      <a href="#estimates" class="btn btn--gold mobile-drawer__cta" style="width: 100%;">Explore Estimate #1 &amp; #2</a>
+    </div>
+  </aside>
+
+  <main id="top">
+    <!-- ======================================================================
+         HERO: BOTH WEBSITES OPENED SIDE-BY-SIDE
+         ====================================================================== -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="reveal">
+          <span class="eyebrow">York, PA Dual-Storefront Modernization &amp; Growth Blueprint</span>
+          <h1 class="hero__title">Two Distinct Brands. <em>One Owned Platform.</em> Two Clear Estimates.</h1>
+          <p class="hero__lead">
+            Everything planned for <strong>Beds To Go</strong> (<code>bedstogo.net</code>) and <strong>Billion Brothers</strong> (<code>billionbrothers.com</code>)—standardized on WordPress &amp; WooCommerce with zero Shopify fees, a 120-day SEO program, 4-month Google Ads, and client-directed Meta &amp; TikTok bulk AI video promotion.
+          </p>
+          <div class="hero__actions">
+            <a href="#scroll-guide" class="btn btn--primary">See How the 2 Estimates Work</a>
+            <a href="#estimates" class="btn btn--outline">Jump to Interactive Pricing</a>
+          </div>
+          <div class="hero__metrics">
+            <div>
+              <div class="metric-chip__val">100% Owned</div>
+              <div class="metric-chip__lbl">WordPress &amp; WooCommerce, zero Shopify fees</div>
+            </div>
+            <div>
+              <div class="metric-chip__val">6 Themes + Figma</div>
+              <div class="metric-chip__lbl">3 curated themes &amp; up to 3 UI options each</div>
+            </div>
+            <div>
+              <div class="metric-chip__val">4 Months</div>
+              <div class="metric-chip__lbl">120-day SEO, Google Ads &amp; Bulk/AI Video</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dual Website Opening Showcase -->
+        <div class="dual-preview reveal">
+          <article class="store-card store-card--btg">
+            <div class="store-card__top">
+              <div>
+                <h2 class="store-card__name">Beds To Go</h2>
+                <span class="store-card__url">bedstogo.net &middot; Established Revenue Engine</span>
+              </div>
+              <span class="store-pill store-pill--cognac">Conversion Redesign</span>
+            </div>
+            <p class="store-card__desc">
+              Upgrades your existing WooCommerce store while protecting current search rankings—clearing old placeholder text and putting <strong>4.7&#9733; (116+ reviews)</strong>, Same-Day Delivery, In-Store Pickup, and Easy Financing above the fold.
+            </p>
+            <div class="store-tags">
+              <span class="tag tag--light">Mattresses ($99–$999+) &amp; Furniture</span>
+              <span class="tag tag--light">WoodMart &middot; Shoptimizer &middot; Flatsome</span>
+              <span class="tag tag--light">Up to ~200 SKUs</span>
+            </div>
+          </article>
+
+          <article class="store-card store-card--bb">
+            <div class="store-card__body">
+              <div>
+                <div class="store-card__top">
+                  <div>
+                    <h2 class="store-card__name" style="color: var(--cream);">Billion Brothers</h2>
+                    <span class="store-card__url" style="color: var(--gold);">billionbrothers.com &middot; Heritage Luxury</span>
+                  </div>
+                  <span class="store-pill store-pill--gold">Shopify &rarr; Woo</span>
+                </div>
+                <p class="store-card__desc" style="color: rgba(244,238,227,0.86);">
+                  Full migration off Shopify into an editorial luxury layout built around your supplied logo, colors, and typography—fixing broken embeds, empty collections, and protecting every URL with 1-to-1 301 redirects.
+                </p>
+              </div>
+              <div class="store-tags">
+                <span class="tag tag--dark">Leather Goods, Apparel &amp; Cologne</span>
+                <span class="tag tag--dark">Rey &middot; Goya &middot; Savoy</span>
+                <span class="tag tag--dark">Up to ~100 SKUs</span>
+              </div>
+            </div>
+            <div class="store-card__media">
+              <img src="assets/bb-weekender.jpg" alt="Billion Brothers Cognac Leather Weekender" loading="eager" />
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 1: BUSINESS & TECHNICAL SPECIFICATIONS BY BRAND
+         ====================================================================== -->
+    <section id="specifications" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Section 01 &middot; Technical &amp; Marketing Blueprint</span>
+          <h2 class="section-title">What Gets Built &amp; Fixed on Each Storefront</h2>
+          <p class="section-subtitle">
+            Both brands operate out of <strong>377 W Market St, York, PA 17401</strong>, yet start from two different platforms. Here is the exact work scope separated cleanly by brand.
+          </p>
+        </div>
+
+        <div class="spec-grid">
+          <!-- Beds To Go Spec Card -->
+          <article class="spec-card reveal">
+            <div class="spec-card__head">
+              <div>
+                <span class="eyebrow">Storefront 01 &middot; WordPress / WooCommerce</span>
+                <h3 class="spec-card__title">Beds To Go (<code>bedstogo.net</code>)</h3>
+              </div>
+              <span class="store-pill store-pill--cognac">Keep Platform &middot; Redesign</span>
+            </div>
+
+            <ul class="spec-list">
+              <li>
+                <strong>Curated Retail Themes (3 Options):</strong> Compare live demos before building, plus up to <strong>3 optional Homepage UI concepts in Figma</strong> (1 winner, max 2 revisions applied across Shop, Category, Product, Cart, Checkout &amp; Contact).
+                <div class="theme-badges">
+                  <span class="theme-badge">WoodMart</span>
+                  <span class="theme-badge">Shoptimizer</span>
+                  <span class="theme-badge">Flatsome</span>
+                </div>
+              </li>
+              <li><strong>Audit Fixes &amp; Above-the-Fold Trust:</strong> Remove homepage <em>Lorem Ipsum</em> text and outdated December 2020 blog posts; spotlight <strong>4.7&#9733; across 116+ reviews</strong>, Same-Day Delivery, In-Store Pickup, Easy Financing, and clearance bundles.</li>
+              <li><strong>Catalog &amp; Swatches:</strong> Clean variation swatches for mattress sizes, comfort tiers, and bedroom/living/dining/outdoor furniture options (baseline up to ~200 SKUs/variants).</li>
+              <li><strong>Zero-Downtime Staging &amp; SEO Safety:</strong> Preserve standard WooCommerce URLs with 1-to-1 301 redirects for any changed URLs, plus GA4, Google Search Console, Google Merchant Center, Google Ads, Meta Pixel &amp; TikTok Pixel.</li>
+              <li><strong>120-Day SEO &amp; York, PA Local SEO:</strong> Core Web Vitals speed tuning, XML sitemaps, <code>Product</code>/<code>LocalBusiness</code>/<code>Review</code> schema, Google Business Profile optimization (Mon–Fri 10am–6pm, Sat 9am–5pm), and monthly ranking reports.</li>
+              <li><strong>4-Month Google Ads &amp; Paid Social:</strong> Search, Local Store, Shopping / Performance Max synced to WooCommerce feeds + local York, PA Meta &amp; TikTok product videos and retargeting.</li>
+            </ul>
+          </article>
+
+          <!-- Billion Brothers Spec Card -->
+          <article class="spec-card spec-card--navy reveal">
+            <div class="spec-card__head">
+              <div>
+                <span class="eyebrow eyebrow--light">Storefront 02 &middot; Shopify &rarr; WooCommerce</span>
+                <h3 class="spec-card__title" style="color: var(--cream);">Billion Brothers (<code>billionbrothers.com</code>)</h3>
+              </div>
+              <span class="store-pill store-pill--gold">Full Migration &amp; Rebrand</span>
+            </div>
+
+            <ul class="spec-list">
+              <li>
+                <strong>Curated Editorial Luxury Themes (3 Options):</strong> Styled around your supplied logo, Midnight Navy/Linen Cream/Gold/Cognac palette, and classic serif/sans typography—plus up to <strong>3 optional Homepage UI concepts in Figma</strong> (max 2 revisions across all inner pages).
+                <div class="theme-badges">
+                  <span class="theme-badge">Rey</span>
+                  <span class="theme-badge">Goya</span>
+                  <span class="theme-badge">Savoy</span>
+                </div>
+              </li>
+              <li><strong>Shopify Migration &amp; Cleanup:</strong> Migrate full-grain &amp; buffalo leather goods (backpacks, weekender bags, duffels, messengers, briefcases, dopp kits, aprons), apparel, and cologne ($44–$499+); remove broken YouTube embeds, empty Duffel Bags collection, <code>XXX-555</code> coupons, duplicate sections, and template demo items.</li>
+              <li><strong>Storytelling &amp; Wholesale Visibility:</strong> Highlight <em>&ldquo;carrying legacy&rdquo;</em> craftsmanship, influencer collaborations, and wholesale channels alongside the York, PA storefront.</li>
+              <li><strong>Critical 301 Redirect Shield:</strong> Strict 1-to-1 301 URL mapping from legacy Shopify routes (<code>/collections/*</code>, <code>/products/*</code>, <code>/pages/*</code>) plus all 6 analytics &amp; ad-pixel tools.</li>
+              <li><strong>120-Day SEO &amp; Core Web Vitals:</strong> Luxury image optimization, schema markup, York, PA GBP alignment, editorial content, and monthly ranking tracking.</li>
+              <li><strong>4-Month Google Ads &amp; Paid Social:</strong> Search, Local Store, Shopping / Performance Max + luxury Meta &amp; TikTok Reels, lifestyle AI visuals, and dynamic retargeting.</li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- Shared Foundation & Future Expansion Readiness -->
+        <div class="shared-strip">
+          <div class="info-panel reveal">
+            <span class="eyebrow">Included on Both Storefronts</span>
+            <h3 style="font-family: var(--font-serif); font-size: 1.5rem; margin: 0.35rem 0 0.5rem; color: var(--navy);">Full 6-Tool Analytics, Feed &amp; Redirect Architecture</h3>
+            <p style="font-size: 0.9rem; color: var(--muted); margin: 0;">
+              Every click, local showroom action, and online order is tracked accurately from launch day across both sites without downtime.
+            </p>
+            <div class="pill-row">
+              <span class="pill">GA4 Analytics</span>
+              <span class="pill">Google Search Console</span>
+              <span class="pill">Google Merchant Center</span>
+              <span class="pill">Google Ads Conversion Tag</span>
+              <span class="pill">Meta Pixel</span>
+              <span class="pill">TikTok Pixel</span>
+              <span class="pill">Zero-Downtime Staging</span>
+              <span class="pill">1-to-1 301 Redirects</span>
+            </div>
+          </div>
+
+          <div class="future-box reveal">
+            <span class="eyebrow" style="color: #8A4B08;">Future Expansion Readiness</span>
+            <h3 class="future-box__title">Built Ready for Phase 2 Automation (No Rebuild Needed)</h3>
+            <p style="font-size: 0.87rem; color: var(--ink); margin: 0;">
+              Both stores are engineered with <strong>standardized SKUs matching physical inventory</strong>, <strong>native WooCommerce stock management</strong>, <strong>Stripe Express Checkout</strong> (Cards, Apple Pay, Google Pay), and <strong>clean REST API / webhook access</strong>—so future automated chat/DM ordering, payment links, and two-way POS sync can plug in later. <em>(Phase 2 automation is excluded from Phase 1 pricing.)</em>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 2: CLIENT-DIRECTED VIDEO & HIGH-END AI ENGINE
+         ====================================================================== -->
+    <section id="video-engine" class="section section--navy">
+      <div class="container video-layout">
+        <div class="reveal">
+          <span class="eyebrow eyebrow--light">Section 02 &middot; Meta &amp; TikTok Growth Engine</span>
+          <h2 class="section-title">You Pick the Products. We Produce, Enhance with AI &amp; Promote.</h2>
+          <p class="section-subtitle" style="margin-bottom: 1.75rem;">
+            You know your showroom margins and priority items better than anyone. Instead of generic stock posts, every cycle follows a 4-step workflow built around your exact product priorities.
+          </p>
+
+          <div class="video-steps">
+            <div class="video-step">
+              <div class="video-step__num">1</div>
+              <div>
+                <h3>You Pick the Priority Products</h3>
+                <p>Select the exact mattresses, clearance bundles, leather weekender bags, apparel, or colognes you want to push and share quick phone clips or product photos.</p>
+              </div>
+            </div>
+            <div class="video-step">
+              <div class="video-step__num">2</div>
+              <div>
+                <h3>Bulk Short-Form Video Editing</h3>
+                <p>Raw showroom clips and photos become fast-paced Reels &amp; TikToks with strong opening hooks, dynamic captions, delivery/financing callouts, and trending audio.</p>
+              </div>
+            </div>
+            <div class="video-step">
+              <div class="video-step__num">3</div>
+              <div>
+                <h3>High-End AI Niche Video Creation</h3>
+                <p>Product-anchored AI visuals generate luxury heritage scenes for <strong>Billion Brothers</strong> and showroom/bedroom lifestyle transformations for <strong>Beds To Go</strong>.</p>
+              </div>
+            </div>
+            <div class="video-step">
+              <div class="video-step__num">4</div>
+              <div>
+                <h3>Bulk Video Promotion &amp; Bi-Weekly Testing</h3>
+                <p>Paid Meta &amp; TikTok campaigns push your top product videos via local York, PA geo-targeting, awareness reach, and dynamic visitor retargeting.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lookbook-collage reveal">
+          <div class="collage-card collage-card--wide">
+            <img src="assets/bb-portfolio.jpg" alt="Billion Brothers Navy Leather Document Portfolio" loading="lazy" />
+            <div class="collage-card__cap">Brand-True Editorial Tone &middot; Clean Craftsmanship Visuals</div>
+          </div>
+          <div class="collage-card">
+            <img src="assets/bb-lining-detail.jpg" alt="Billion Brothers Tern Flight Path Detail" loading="lazy" />
+            <div class="collage-card__cap">Signature Flight Path &amp; Legacy Storytelling</div>
+          </div>
+          <div class="collage-card">
+            <img src="assets/bb-weekender.jpg" alt="Billion Brothers Cognac Leather Weekender" loading="lazy" />
+            <div class="collage-card__cap">Product-Locked Visuals &rarr; Zero Brand Dilution</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 3: SCROLL-EFFECT EXPLAINER FOR NON-TECH READERS
+         ====================================================================== -->
+    <section id="scroll-guide" class="section section--parchment">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Section 03 &middot; Zero-Confusion Guide</span>
+          <h2 class="section-title">Why There Are Two Separate Estimates</h2>
+          <p class="section-subtitle">
+            Scroll through the three steps below to see in plain English how your <strong>one-time website build</strong> stays completely separate from your <strong>monthly marketing &amp; ad setup</strong>—and why Months 2–4 drop in cost.
+          </p>
+        </div>
+
+        <div class="scroll-explainer">
+          <!-- Sticky Dynamic Visual Board (Updates on Scroll!) -->
+          <div class="scroll-sticky" id="scrollBoard">
+            <div id="boardLabel" class="scroll-sticky__label">Step 1 of 3 &middot; Estimate #1 (Pay Once)</div>
+            <h3 id="boardTitle" class="scroll-sticky__heading">Build &amp; Modernize Both Stores Once</h3>
+            <p id="boardDesc" class="scroll-sticky__text">
+              Think of this like renovating your two physical storefronts. You pay for the construction once, split across kickoff, staging review, and live launch—and you own both websites 100%.
+            </p>
+
+            <div class="split-meter">
+              <div class="split-meter__row">
+                <span id="boardScopeTag">Recommended Tier (Dual-Brand Growth)</span>
+                <span id="boardAmount" class="split-meter__amount">$5,500</span>
+              </div>
+              <div class="split-meter__bar">
+                <div id="segBtg" class="split-meter__seg split-meter__seg--btg" style="width: 45%;"></div>
+                <div id="segBb" class="split-meter__seg split-meter__seg--bb" style="width: 55%;"></div>
+              </div>
+              <div class="split-meter__legend">
+                <span><span class="legend-dot" style="background: var(--cognac);"></span><span id="legBtg">Beds To Go: $2,500</span></span>
+                <span><span class="legend-dot" style="background: var(--gold);"></span><span id="legBb">Billion Brothers: $3,000</span></span>
+              </div>
+            </div>
+
+            <div class="scroll-progress-dots" aria-hidden="true">
+              <span class="scroll-dot is-active" data-dot="0"></span>
+              <span class="scroll-dot" data-dot="1"></span>
+              <span class="scroll-dot" data-dot="2"></span>
+            </div>
+          </div>
+
+          <!-- Scroll-Triggered Plain-English Chapters -->
+          <div class="scroll-chapters">
+            <article class="chapter-card is-current" data-step="0">
+              <span class="chapter-card__badge">Estimate #1 &middot; One-Time Project</span>
+              <h3 class="chapter-card__title">1. Website Build &amp; Migration (Paid Once)</h3>
+              <p class="chapter-card__body">
+                <strong>Beds To Go</strong> already runs on WordPress, so it needs a conversion redesign—not a platform move. <strong>Billion Brothers</strong> is currently on Shopify, so it requires migrating products, variants, images, and 301 SEO redirects over to WooCommerce plus a full luxury rebrand. That is why the two site prices are listed separately.
+              </p>
+              <div class="chapter-mini-grid">
+                <div class="chapter-mini">
+                  <strong>Beds To Go Build</strong>
+                  <span>$2,000 – $3,150 depending on package tier</span>
+                </div>
+                <div class="chapter-mini">
+                  <strong>Billion Brothers Migration + Rebrand</strong>
+                  <span>$2,500 – $3,650 depending on package tier</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="chapter-card" data-step="1">
+              <span class="chapter-card__badge">Estimate #2 &middot; Marketing Month 1</span>
+              <h3 class="chapter-card__title">2. Marketing Month 1 Includes One-Time Google Ads Setup</h3>
+              <p class="chapter-card__body">
+                SEO and Google Ads are two separate services. In <strong>Month 1</strong>, Google Ads has a higher one-time launch cost (<strong>$600–$800 per store</strong> = $1,200–$1,600 total) because we build the ad campaigns, sync your live product catalogs to Google Shopping, test conversion tags, and launch ads for both brands—while SEO ($600–$750/store) and your first video sprint ($750–$1,800) go live.
+              </p>
+              <div class="chapter-mini-grid">
+                <div class="chapter-mini">
+                  <strong>Month 1 Google Ads (Setup + Launch)</strong>
+                  <span>$1,200 / $1,400 / $1,600 across both stores</span>
+                </div>
+                <div class="chapter-mini">
+                  <strong>Month 1 Total Marketing</strong>
+                  <span>$3,150 / $3,800 / $4,900 (varies by tier)</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="chapter-card" data-step="2">
+              <span class="chapter-card__badge">Estimate #2 &middot; Months 2, 3 &amp; 4</span>
+              <h3 class="chapter-card__title">3. Months 2–4 Cost Less Once Ads Setup Is Done</h3>
+              <p class="chapter-card__body">
+                Once both Google Ads accounts are built and running after Month 1, the setup charge disappears. For <strong>Months 2, 3, and 4</strong>, your Google Ads fee drops down to just <strong>$200–$350/month per store</strong> ($400–$700/mo combined) for weekly optimization—bringing your ongoing monthly retainer down by <strong>$800–$900 per month</strong>.
+              </p>
+              <div class="chapter-mini-grid">
+                <div class="chapter-mini">
+                  <strong>Months 2–4 Google Ads Ongoing</strong>
+                  <span>$400 / $500 / $700 per month combined</span>
+                </div>
+                <div class="chapter-mini">
+                  <strong>Months 2–4 Monthly Marketing Total</strong>
+                  <span>$2,350 / $2,900 / $4,000 per month</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 4: TWO SEPARATE INTERACTIVE ESTIMATES & 3-TIER PACKAGES
+         ====================================================================== -->
+    <section id="estimates" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Section 04 &middot; Interactive Cost Explorer</span>
+          <h2 class="section-title">Two Separate Estimates—Side by Side</h2>
+          <p class="section-subtitle">
+            Switch package tiers or isolate <strong>Beds To Go</strong> vs. <strong>Billion Brothers</strong> below. Estimate #1 (One-Time Websites) and Estimate #2 (4-Month Growth Retainers) stay strictly separated so nothing gets mixed together.
+          </p>
+        </div>
+
+        <!-- Interactive Tier & Brand Selector Bar -->
+        <div class="controls-bar reveal">
+          <div class="control-group" role="group" aria-label="Select Package Tier">
+            <span class="control-label">Package Tier:</span>
+            <button type="button" class="seg-btn" data-tier="essential">Tier 1: Essential Launch</button>
+            <button type="button" class="seg-btn seg-btn--rec is-active" data-tier="growth">Tier 2: Dual-Brand Growth (Recommended)</button>
+            <button type="button" class="seg-btn" data-tier="full">Tier 3: Full-Scale Growth</button>
+          </div>
+
+          <div class="control-group" role="group" aria-label="Filter Estimate by Brand">
+            <span class="control-label">View By Brand:</span>
+            <button type="button" class="seg-btn is-active" data-brand="both">Both Brands</button>
+            <button type="button" class="seg-btn" data-brand="btg">Beds To Go Only</button>
+            <button type="button" class="seg-btn" data-brand="bb">Billion Brothers Only</button>
+          </div>
+        </div>
+
+        <!-- TWO PHYSICALLY SEPARATE ESTIMATE CARDS -->
+        <div class="two-estimates">
+          <!-- ESTIMATE #1: ONE-TIME WEBSITE BUILD -->
+          <div class="estimate-box estimate-box--one reveal" aria-live="polite">
+            <div>
+              <div class="estimate-box__header">
+                <div>
+                  <span class="estimate-tag estimate-tag--one">Estimate #1 &middot; Pay Once</span>
+                  <h3 class="estimate-box__title">Website Build &amp; Migration</h3>
+                  <div id="est1Subtitle" style="font-size: 0.82rem; color: var(--muted); margin-top: 0.25rem;">
+                    One-time project fee &middot; Both Websites
+                  </div>
+                </div>
+                <div class="estimate-box__big">
+                  <div id="est1Total" class="estimate-box__price">$5,500</div>
+                  <div class="estimate-box__cap">One-Time Total</div>
+                </div>
+              </div>
+
+              <div id="est1Lines" class="est-lines">
+                <!-- Populated cleanly by app.js -->
+              </div>
+            </div>
+
+            <div class="estimate-box__foot">
+              <span><strong>Milestones:</strong> 50% Kickoff &middot; 30% Staging UAT &middot; 20% Launch</span>
+              <span id="est1Badge" style="color: var(--cognac); font-weight: 700;">Includes Optional 3 Figma UIs</span>
+            </div>
+          </div>
+
+          <!-- ESTIMATE #2: 4-MONTH MARKETING & AI VIDEO -->
+          <div class="estimate-box estimate-box--two reveal" aria-live="polite">
+            <div>
+              <div class="estimate-box__header">
+                <div>
+                  <span class="estimate-tag estimate-tag--two">Estimate #2 &middot; 4-Month Growth</span>
+                  <h3 class="estimate-box__title" style="color: var(--cream);">SEO, Google Ads &amp; Bulk/AI Video</h3>
+                  <div id="est2Subtitle" style="font-size: 0.82rem; color: rgba(244,238,227,0.75); margin-top: 0.25rem;">
+                    Ongoing monthly plan &middot; Both Websites
+                  </div>
+                </div>
+                <div class="estimate-box__big">
+                  <div id="est2Total" class="estimate-box__price">$12,500</div>
+                  <div class="estimate-box__cap">4-Month Marketing Total</div>
+                </div>
+              </div>
+
+              <div id="est2Lines" class="est-lines">
+                <!-- Populated cleanly by app.js -->
+              </div>
+            </div>
+
+            <div class="estimate-box__foot">
+              <span><strong>Month 1:</strong> <strong id="est2M1" style="color: var(--gold);">$3,800</strong></span>
+              <span><strong>Months 2–4:</strong> <strong id="est2M24" style="color: var(--gold);">$2,900/mo</strong></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Combined Reconciliation Strip -->
+        <div class="reconcile-bar reveal">
+          <div class="reconcile-equation">
+            <span><strong>Combined 4-Month Total</strong> (<span id="recScopeLabel">Both Brands &middot; Dual-Brand Growth</span>):</span>
+            <span class="reconcile-chip">Estimate #1: <span id="recEst1">$5,500</span></span>
+            <span>+</span>
+            <span class="reconcile-chip">Estimate #2: <span id="recEst2">$12,500</span></span>
+            <span>=</span>
+          </div>
+          <div id="recGrandTotal" class="reconcile-total">$18,000</div>
+        </div>
+
+        <!-- Complete 3-Tier Side-by-Side Comparison Matrix -->
+        <div class="table-wrap reveal">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Service &amp; Billing Line</th>
+                <th>Tier 1: Essential Launch</th>
+                <th class="is-rec-col">Tier 2: Dual-Brand Growth (Recommended)</th>
+                <th>Tier 3: Full-Scale Growth</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Estimate #1: Two Websites (One-Time)</strong><br><span style="font-size: 0.78rem; color: var(--muted);">3 curated themes/brand + tracking</span></td>
+                <td><strong>$4,500</strong><br><span style="font-size: 0.78rem;">($2,000 BTG + $2,500 BB; Figma +$600/brand)</span></td>
+                <td class="is-rec-col"><strong>$5,500</strong><br><span style="font-size: 0.78rem;">(Includes <strong>Optional 3 Figma UIs</strong> for both brands)</span></td>
+                <td><strong>$6,800</strong><br><span style="font-size: 0.78rem;">(Includes Figma UIs + Promo/Wholesale Templates)</span></td>
+              </tr>
+              <tr>
+                <td><strong>SEO Program (Months 1–4 / 120 Days)</strong><br><span style="font-size: 0.78rem; color: var(--muted);">Separate service per website</span></td>
+                <td><strong>$1,200 / mo</strong> ($4,800 total)<br><span style="font-size: 0.78rem;">$600/mo Beds To Go + $600/mo Billion Brothers</span></td>
+                <td class="is-rec-col"><strong>$1,200 / mo</strong> ($4,800 total)<br><span style="font-size: 0.78rem;">$600/mo Beds To Go + $600/mo Billion Brothers</span></td>
+                <td><strong>$1,500 / mo</strong> ($6,000 total)<br><span style="font-size: 0.78rem;">$750/mo Beds To Go + $750/mo Billion Brothers</span></td>
+              </tr>
+              <tr>
+                <td><strong>Google Ads — Month 1 (Setup + Launch)</strong><br><span style="font-size: 0.78rem; color: var(--muted);">Both businesses built &amp; launched</span></td>
+                <td><strong>$1,200</strong> ($600 per website)</td>
+                <td class="is-rec-col"><strong>$1,400</strong> ($700 per website)</td>
+                <td><strong>$1,600</strong> ($800 per website)</td>
+              </tr>
+              <tr>
+                <td><strong>Google Ads — Months 2–4 (Last 3 Mos)</strong><br><span style="font-size: 0.78rem; color: var(--muted);">Ongoing tuning after setup</span></td>
+                <td><strong>$400 / mo</strong> ($1,200 for 3 mos)<br><span style="font-size: 0.78rem;">$200/mo per website</span></td>
+                <td class="is-rec-col"><strong>$500 / mo</strong> ($1,500 for 3 mos)<br><span style="font-size: 0.78rem;">$250/mo per website</span></td>
+                <td><strong>$700 / mo</strong> ($2,100 for 3 mos)<br><span style="font-size: 0.78rem;">$350/mo per website</span></td>
+              </tr>
+              <tr>
+                <td><strong>Meta &amp; TikTok Content, Bulk Video, High-End AI Videos &amp; Paid Ads</strong></td>
+                <td><strong>$750 / mo</strong> ($3,000 total)<br><span style="font-size: 0.78rem;">16–20 assets/mo incl. <strong>4 AI videos/mo</strong></span></td>
+                <td class="is-rec-col"><strong>$1,200 / mo</strong> ($4,800 total)<br><span style="font-size: 0.78rem;">32–40 assets/mo incl. <strong>8–10 AI videos/mo</strong> + bi-weekly testing</span></td>
+                <td><strong>$1,800 / mo</strong> ($7,200 total)<br><span style="font-size: 0.78rem;">48–60 assets/mo incl. <strong>16–20 AI videos/mo</strong> + scaling</span></td>
+              </tr>
+              <tr>
+                <td><strong>Monthly Cashflow (Month 1 &rarr; Mos 2–4)</strong></td>
+                <td><strong>$3,150</strong> M1 &rarr; <strong>$2,350/mo</strong> M2–4</td>
+                <td class="is-rec-col"><strong>$3,800</strong> M1 &rarr; <strong>$2,900/mo</strong> M2–4</td>
+                <td><strong>$4,900</strong> M1 &rarr; <strong>$4,000/mo</strong> M2–4</td>
+              </tr>
+              <tr class="total-row">
+                <td><strong>TOTAL 4-MONTH INVESTMENT</strong><br><span style="font-size: 0.76rem; font-weight: 500;">(Estimate #1 + Estimate #2 Combined)</span></td>
+                <td><strong>$14,700</strong></td>
+                <td class="is-rec-col" style="color: var(--cognac); font-size: 1.05rem;"><strong>$18,000</strong></td>
+                <td><strong>$23,700</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 5: PHASED EXECUTION ROADMAP (PHASES ONLY — NO CALENDAR DATES)
+         ====================================================================== -->
+    <section id="roadmap" class="section section--parchment">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Section 05 &middot; Phases Only (Approval-Gated Delivery)</span>
+          <h2 class="section-title">Sequential Execution Roadmap</h2>
+          <p class="section-subtitle">
+            No rushed launches or guesswork. Every stage closes with a clear <strong>Client Approval Gate</strong> and measurable <strong>Success Criteria</strong> before moving forward.
+          </p>
+        </div>
+
+        <div class="phase-grid">
+          <article class="phase-card reveal">
+            <span class="phase-card__num">Phase 01</span>
+            <h3 class="phase-card__title">Discovery Lock, Theme Selection &amp; Optional UI</h3>
+            <p class="phase-card__obj">Confirm exact SKU counts, gather brand assets, pick each store's WordPress theme, and approve optional Figma Homepage concepts before code begins.</p>
+            <div class="phase-sub"><strong>Beds To Go:</strong> SKU audit, 3 theme demos (WoodMart, Shoptimizer, Flatsome), placeholder purge list, optional 3 Figma Homepage UIs (max 2 revisions).</div>
+            <div class="phase-sub"><strong>Billion Brothers:</strong> Shopify catalog export, brand kit ingestion, 3 theme demos (Rey, Goya, Savoy), defect purge list, optional 3 Figma UIs.</div>
+            <div class="phase-gate">
+              <strong>Approval Gate &amp; Success:</strong> Written sign-off on locked SKUs, selected themes/UI, and platform access &rarr; 100% verified staging readiness.
+            </div>
+          </article>
+
+          <article class="phase-card reveal">
+            <span class="phase-card__num">Phase 02</span>
+            <h3 class="phase-card__title">Staging Build, Migration, Tracking &amp; Feeds</h3>
+            <p class="phase-card__obj">Build both WooCommerce stores on private staging servers with zero live downtime, migrate Billion Brothers off Shopify, and configure all 6 tracking tools.</p>
+            <div class="phase-sub"><strong>Beds To Go:</strong> CRO redesign across Shop, Category, Product, Cart, Checkout, Contact; above-fold 4.7&#9733; reviews, delivery, pickup &amp; financing; swatches.</div>
+            <div class="phase-sub"><strong>Billion Brothers:</strong> Full catalog/media migration, remove broken video/empty collections/<code>XXX-555</code>/demos, luxury styling, wholesale visibility, 1-to-1 301 redirect matrix.</div>
+            <div class="phase-gate">
+              <strong>Approval Gate &amp; Success:</strong> Staging checkout &amp; Stripe Express sandbox test sign-off &rarr; zero critical bugs and validated GMC/Meta feeds.
+            </div>
+          </article>
+
+          <article class="phase-card reveal">
+            <span class="phase-card__num">Phase 03</span>
+            <h3 class="phase-card__title">Launch, Technical SEO &amp; First Ad/Video Sprint</h3>
+            <p class="phase-card__obj">Deploy both sites live with zero downtime, verify 301 redirects and schema indexing, build &amp; launch Google Ads, and ship the opening bulk &amp; AI video batch.</p>
+            <div class="phase-sub"><strong>Both Brands:</strong> DNS/SSL cutover, XML sitemaps, Product/LocalBusiness/Review schema, Core Web Vitals tuning, York PA GBP optimization, Google Ads Search/Local/PMax setup &amp; launch, plus first client-directed Reels/TikToks &amp; AI videos.</div>
+            <div class="phase-gate">
+              <strong>Approval Gate &amp; Success:</strong> Live smoke-test &amp; opening ad copy/video approval &rarr; zero 404 spikes and live conversion events firing.
+            </div>
+          </article>
+
+          <article class="phase-card reveal">
+            <span class="phase-card__num">Phase 04</span>
+            <h3 class="phase-card__title">Optimization, Creative Scaling &amp; 120-Day Review</h3>
+            <p class="phase-card__obj">Compound organic search traffic, refine Google Ads ROAS, and scale winning product videos across Meta &amp; TikTok—ending with an executive performance review.</p>
+            <div class="phase-sub"><strong>Months 2–4 Cadence:</strong> Ongoing SEO content &amp; internal linking, weekly Google Ads negative pruning &amp; A/B copy testing, monthly bulk Reels + AI niche videos with bi-weekly paid testing, and the 120-Day Executive Review.</div>
+            <div class="phase-gate">
+              <strong>Approval Gate &amp; Success:</strong> Monthly product-priority approvals &amp; 120-Day Review sign-off &rarr; improving CPA/ROAS and Phase 2 readiness.
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 6: EXPLICIT EXCLUSIONS & SCOPE GUARDRAILS
+         ====================================================================== -->
+    <section id="guardrails" class="section">
+      <div class="container guardrails-grid">
+        <div class="reveal">
+          <span class="eyebrow">Section 06 &middot; Clear Boundaries</span>
+          <h2 class="section-title">Direct Pass-Through Costs &amp; Guardrails</h2>
+          <p class="section-subtitle" style="margin-bottom: 1.35rem;">
+            You retain 100% ownership of your accounts and pay third-party platforms directly with zero hidden agency markup.
+          </p>
+
+          <div class="info-panel">
+            <h3 style="font-family: var(--font-serif); font-size: 1.35rem; margin: 0 0 0.75rem; color: var(--navy);">Excluded Pass-Through Items (Paid Directly)</h3>
+            <ul class="spec-list">
+              <li><strong>Paid Ad Spend:</strong> Direct media budgets for Google Ads, Meta &amp; TikTok (<code>TBD</code>) billed directly to your accounts.</li>
+              <li><strong>Managed WordPress Hosting, Domains &amp; SSL:</strong> Hosting supporting staging, Core Web Vitals speed, and REST API/webhook access.</li>
+              <li><strong>Premium Theme &amp; Plugin Licenses:</strong> Direct license costs for chosen themes and specialized WooCommerce plugins.</li>
+              <li><strong>Stripe Transaction Fees &amp; On-Site Camera Crews:</strong> Standard payment processing and physical video shoots (you supply raw showroom clips).</li>
+              <li><strong>Phase 2 Omnichannel Automation:</strong> Automated chat/DM ordering, payment links, and two-way POS stock sync are excluded from Phase 1 pricing.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="reveal">
+          <h3 style="font-family: var(--font-serif); font-size: 1.55rem; margin: 0 0 1rem; color: var(--navy);">Scope Guardrails &amp; Working Assumptions</h3>
+          <div class="accordion">
+            <div class="acc-item is-open">
+              <button class="acc-trigger" type="button" aria-expanded="true">
+                <span>1. Curated Themes vs. Optional 3 Figma Homepage UIs</span>
+                <span class="acc-icon">+</span>
+              </button>
+              <div class="acc-panel" style="max-height: 220px;">
+                <div class="acc-panel__inner">
+                  Every tier includes 3 curated WordPress theme demos per brand (6 total). Where optional pre-dev Figma UI exploration is included or added, up to 3 custom concepts apply to each brand's <strong>Homepage</strong>; once 1 winning direction per brand is approved, it is applied consistently across Shop, Category, Product, Cart, Checkout, and Contact.
+                </div>
+              </div>
+            </div>
+
+            <div class="acc-item">
+              <button class="acc-trigger" type="button" aria-expanded="false">
+                <span>2. Revision Rounds &amp; Consolidated Feedback</span>
+                <span class="acc-icon">+</span>
+              </button>
+              <div class="acc-panel">
+                <div class="acc-panel__inner">
+                  Up to <strong>2 consolidated revision rounds</strong> per brand on the selected Figma Homepage winner; up to <strong>2 consolidated QA feedback rounds</strong> per brand during Phase 2 staging UAT; and <strong>1 consolidated revision pass</strong> per scheduled monthly video/social batch prior to publishing.
+                </div>
+              </div>
+            </div>
+
+            <div class="acc-item">
+              <button class="acc-trigger" type="button" aria-expanded="false">
+                <span>3. Baseline SKU &amp; Catalog Thresholds</span>
+                <span class="acc-icon">+</span>
+              </button>
+              <div class="acc-panel">
+                <div class="acc-panel__inner">
+                  Quoted website build fees assume up to <strong>~200 SKUs/variants for Beds To Go</strong> and <strong>~100 SKUs/variants for Billion Brothers</strong> with usable titles, pricing, descriptions, and imagery. Significant overages or copywriting for empty collections (such as Duffel Bags) are scoped transparently before Phase 2.
+                </div>
+              </div>
+            </div>
+
+            <div class="acc-item">
+              <button class="acc-trigger" type="button" aria-expanded="false">
+                <span>4. Raw Media, Brand Kit &amp; Approval Windows</span>
+                <span class="acc-icon">+</span>
+              </button>
+              <div class="acc-panel">
+                <div class="acc-panel__inner">
+                  You supply Billion Brothers' finalized logo, color palette, and font files/licenses, plus weekly/monthly priority product selections and raw showroom/product clips or photos. Consolidated feedback within <strong>3–5 business days</strong> at each Approval Gate keeps launches moving cleanly without cutting into your 4-month post-launch marketing window.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       FOOTER
+       ====================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div style="font-family: var(--font-serif); font-size: 1.25rem; color: var(--cream); letter-spacing: 0.06em;">
+          Beds To Go &amp; Billion Brothers &middot; Dual-Brand Blueprint
+        </div>
+        <div style="font-size: 0.8rem; margin-top: 0.25rem;">
+          377 W Market St, York, PA 17401 &middot; Standardized on WordPress &amp; WooCommerce
+        </div>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
+        <button id="replayIntroBtn" class="btn btn--outline-light btn--sm" type="button">Replay Logo Intro</button>
+        <a href="#estimates" class="btn btn--gold btn--sm">Review Both Estimates</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
