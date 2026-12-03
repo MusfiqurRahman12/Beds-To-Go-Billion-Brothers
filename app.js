@@ -148,6 +148,7 @@
     }
     if (!preloader) return;
     preloader.classList.add("is-done");
+    document.documentElement.classList.remove("preloader-active");
     document.body.classList.remove("preloader-active");
   }
 
@@ -220,6 +221,7 @@
     }
 
     preloader.classList.remove("is-done");
+    document.documentElement.classList.add("preloader-active");
     document.body.classList.add("preloader-active");
     if (preloaderBarFill) preloaderBarFill.style.width = "0%";
     if (preloaderPercent) preloaderPercent.textContent = "0%";
@@ -293,7 +295,8 @@
     drawerBackdrop.setAttribute("aria-hidden", String(!open));
     mobileDrawer.classList.toggle("is-open", open);
     drawerBackdrop.classList.toggle("is-open", open);
-    document.body.style.overflow = open ? "hidden" : "";
+    document.documentElement.classList.toggle("drawer-open", open);
+    document.body.classList.toggle("drawer-open", open);
   }
 
   if (burgerBtn) {
