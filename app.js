@@ -71,7 +71,10 @@
   const skipPreloader = document.getElementById("skipPreloader");
   const replayIntroBtn = document.getElementById("replayIntroBtn");
 
-  const frameImages = new Array(TOTAL_FRAMES);
+  const getOrientationMode = () => (window.innerHeight > window.innerWidth ? "portrait" : "landscape");
+  let activeMode = getOrientationMode();
+
+  const frameImages = new Array(TOTAL_FRAMES).fill(null);
   const frameReady = new Array(TOTAL_FRAMES).fill(false);
   let loadedCount = 0;
   let loaderStarted = false;
@@ -80,9 +83,20 @@
   let startTime = 0;
   let finishTimeout = null;
 
-  function frameUrl(idx) {
+  function frameUrl(idx, mode = activeMode) {
     const num = String(idx + 1).padStart(3, "0");
-    return `assets/loader-frames/frame_${num}.webp`;
+    return mode === "portrait"
+      ? `assets/loader-frames-mobile/frame_${num}.webp`
+      : `assets/loader-frames/frame_${num}.webp`;
+  }
+
+  function resetFrameCache(mode) {
+    activeMode = mode;
+    for (let i = 0; i < TOTAL_FRAMES; i++) {
+      frameImages[i] = null;
+      frameReady[i] = false;
+    }
+    loadedCount = 0;
   }
 
   function resizeCanvas() {
@@ -113,8 +127,8 @@
     const ch = loaderCanvas.clientHeight || window.innerHeight;
     ctx.clearRect(0, 0, cw, ch);
 
-    // High-DPI contain fit keeps 100% of both horizontal rods and WELCOME uncropped on mobile, tablet & desktop
-    const scale = Math.min(cw / img.naturalWidth, ch / img.naturalHeight);
+    // High-DPI cover fit fills 100% of the viewport top-to-bottom on both portrait mobile and widescreen desktop
+    const scale = Math.max(cw / img.naturalWidth, ch / img.naturalHeight);
     const drawW = img.naturalWidth * scale;
     const drawH = img.naturalHeight * scale;
     const drawX = (cw - drawW) / 2;
@@ -162,11 +176,12 @@
     rafId = requestAnimationFrame(stepAnimation);
   }
 
-  function preloadFrame(idx) {
-    if (frameImages[idx]) return;
+  function preloadFrame(idx, mode = activeMode) {
+    if (frameImages[idx] && mode === activeMode) return;
     const img = new Image();
     img.decoding = "async";
     img.onload = () => {
+      if (mode !== activeMode) return;
       frameReady[idx] = true;
       loadedCount++;
       if (idx === 0 && !loaderStarted) drawFrame(0);
@@ -175,11 +190,12 @@
       }
     };
     img.onerror = () => {
+      if (mode !== activeMode) return;
       // Fail gracefully without locking the UI
       loadedCount++;
       if (loadedCount >= TOTAL_FRAMES && !loaderStarted) finishPreloader();
     };
-    img.src = frameUrl(idx);
+    img.src = frameUrl(idx, mode);
     frameImages[idx] = img;
   }
 
@@ -198,6 +214,11 @@
     if (rafId) cancelAnimationFrame(rafId);
     if (finishTimeout) clearTimeout(finishTimeout);
 
+    const targetMode = getOrientationMode();
+    if (targetMode !== activeMode) {
+      resetFrameCache(targetMode);
+    }
+
     preloader.classList.remove("is-done");
     document.body.classList.add("preloader-active");
     if (preloaderBarFill) preloaderBarFill.style.width = "0%";
@@ -207,7 +228,7 @@
 
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (prefersReduced) {
-      preloadFrame(TOTAL_FRAMES - 1);
+      preloadFrame(TOTAL_FRAMES - 1, targetMode);
       setTimeout(() => {
         drawFrame(TOTAL_FRAMES - 1);
         if (preloaderBarFill) preloaderBarFill.style.width = "100%";
@@ -223,11 +244,11 @@
     }
 
     // Stage 1: Frame 0 + Final Welcome Frame + Evenly Spaced Keyframes first
-    preloadFrame(0);
-    preloadFrame(TOTAL_FRAMES - 1);
-    for (let i = 0; i < TOTAL_FRAMES; i += 6) preloadFrame(i);
+    preloadFrame(0, targetMode);
+    preloadFrame(TOTAL_FRAMES - 1, targetMode);
+    for (let i = 0; i < TOTAL_FRAMES; i += 6) preloadFrame(i, targetMode);
     // Stage 2: Stream remaining frames in order
-    for (let i = 0; i < TOTAL_FRAMES; i++) preloadFrame(i);
+    for (let i = 0; i < TOTAL_FRAMES; i++) preloadFrame(i, targetMode);
 
     // Safety start guard so playback starts promptly even on slow connections
     setTimeout(() => {
@@ -237,6 +258,11 @@
 
   window.addEventListener("resize", () => {
     if (!loaderDone) {
+      const nextMode = getOrientationMode();
+      if (nextMode !== activeMode) {
+        runPreloader();
+        return;
+      }
       resizeCanvas();
       const idx = startTime ? Math.min(TOTAL_FRAMES - 1, Math.floor((performance.now() - startTime) / FRAME_DURATION_MS)) : 0;
       drawFrame(idx);
