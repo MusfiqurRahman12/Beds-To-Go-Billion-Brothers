@@ -482,41 +482,40 @@
       legBtg.textContent = "Beds To Go: " + fmt(btg);
       legBb.textContent = "Billion Brothers: " + fmt(bb);
     } else if (stepIdx === 1) {
-      const m1Each = t.seoPerSiteMo + t.gadsM1PerSite + t.socialPerSiteMo;
-      const totalM1 = m1Each * 2;
       boardLabel.textContent = "Step 2 of 3 · Estimate #2 (Marketing Month 1)";
       boardTitle.textContent = "Month 1 Includes One-Time Google Ads Setup";
       boardDesc.textContent =
-        "Month 1 covers SEO (" +
-        fmt(t.seoPerSiteMo * 2) +
-        "), building & launching Google Ads for both brands (" +
-        fmt(t.gadsM1PerSite * 2) +
-        "), plus your first batch of Reels, AI videos & paid social (" +
+        "SEO (" +
+        fmt(t.seoPerSiteMo) +
+        "/mo per site), Month 1 Google Ads setup & launch (" +
+        fmt(t.gadsM1PerSite) +
+        "/site), and Reels, AI & paid social (" +
         fmt(t.socialPerSiteMo * 2) +
-        ").";
-      boardScopeTag.textContent = t.shortName + " · Month 1 Marketing";
-      boardAmount.textContent = fmt(totalM1);
+        "/mo) run cleanly as separate line items.";
+      boardScopeTag.textContent = t.shortName + " · Month 1 Ad Setup";
+      boardAmount.textContent = fmt(t.gadsM1PerSite) + "/site";
       segBtg.style.width = "50%";
       segBb.style.width = "50%";
-      legBtg.textContent = "Beds To Go M1: " + fmt(m1Each);
-      legBb.textContent = "Billion Brothers M1: " + fmt(m1Each);
+      legBtg.textContent = "Beds To Go Ads M1: " + fmt(t.gadsM1PerSite);
+      legBb.textContent = "Billion Brothers Ads M1: " + fmt(t.gadsM1PerSite);
     } else {
-      const m24Each = t.seoPerSiteMo + t.gadsM24PerSiteMo + t.socialPerSiteMo;
-      const totalM24 = m24Each * 2;
+      const m1Val = t.gadsM1PerSite;
+      const m24Val = t.gadsM24PerSiteMo;
+      const m1Pct = Math.round((m1Val / (m1Val + m24Val)) * 100);
       boardLabel.textContent = "Step 3 of 3 · Estimate #2 (Months 2, 3 & 4)";
       boardTitle.textContent = "Months 2–4 Drop Once Ads Setup Is Done";
       boardDesc.textContent =
-        "With Google Ads setup behind you, Google Ads drops to " +
-        fmt(t.gadsM24PerSiteMo * 2) +
-        "/mo (" +
-        fmt(t.gadsM24PerSiteMo) +
-        "/store) for weekly tuning—lowering your ongoing monthly marketing cost automatically.";
-      boardScopeTag.textContent = t.shortName + " · Months 2–4 Monthly";
-      boardAmount.textContent = fmt(totalM24) + "/mo";
-      segBtg.style.width = "50%";
-      segBb.style.width = "50%";
-      legBtg.textContent = "Beds To Go: " + fmt(m24Each) + "/mo";
-      legBb.textContent = "Billion Brothers: " + fmt(m24Each) + "/mo";
+        "With Google Ads setup behind you, Google Ads steps down from " +
+        fmt(m1Val) +
+        "/site in Month 1 to " +
+        fmt(m24Val) +
+        "/mo per site across Months 2–4 for weekly optimization.";
+      boardScopeTag.textContent = t.shortName + " · M2–4 Ads Rate";
+      boardAmount.textContent = fmt(m24Val) + "/mo/site";
+      segBtg.style.width = m1Pct + "%";
+      segBb.style.width = 100 - m1Pct + "%";
+      legBtg.textContent = "M1 Setup: " + fmt(m1Val) + "/site";
+      legBb.textContent = "M2–4 Ongoing: " + fmt(m24Val) + "/mo/site";
     }
   }
 
@@ -547,8 +546,6 @@
   const est2Subtitle = document.getElementById("est2Subtitle");
   const est2Total = document.getElementById("est2Total");
   const est2Lines = document.getElementById("est2Lines");
-  const est2M1 = document.getElementById("est2M1");
-  const est2M24 = document.getElementById("est2M24");
 
   const recScopeLabel = document.getElementById("recScopeLabel");
   const recEst1 = document.getElementById("recEst1");
@@ -613,52 +610,67 @@
     est1Lines.innerHTML = lines1;
     est1Badge.textContent = t.sitesBadge;
 
-    // ESTIMATE #2: 4-MONTH MARKETING
-    const seoMo = t.seoPerSiteMo * mult;
-    const seoTotal4 = seoMo * 4;
-    const gadsM1 = t.gadsM1PerSite * mult;
-    const gadsM24Mo = t.gadsM24PerSiteMo * mult;
-    const gadsTotal4 = gadsM1 + gadsM24Mo * 3;
+    // ESTIMATE #2: PER-SERVICE MONTHLY RATES (NO SUMMED OR 4-MONTH TOTALS)
+    const seoRate = t.seoPerSiteMo;
+    const gadsM1Rate = t.gadsM1PerSite;
+    const gadsM24Rate = t.gadsM24PerSiteMo;
     const socialMo = t.socialPerSiteMo * mult;
-    const socialTotal4 = socialMo * 4;
-
-    const mktM1 = seoMo + gadsM1 + socialMo;
-    const mktM24Mo = seoMo + gadsM24Mo + socialMo;
-    const mktTotal4 = seoTotal4 + gadsTotal4 + socialTotal4;
 
     const seoSub =
       currentBrand === "both"
-        ? `${fmt(t.seoPerSiteMo)}/mo Beds To Go + ${fmt(t.seoPerSiteMo)}/mo Billion Brothers`
-        : `${fmt(t.seoPerSiteMo)}/mo for ${brandName.replace(" Only", "")}`;
+        ? `Separate service per website · Beds To Go (${fmt(seoRate)}/mo) & Billion Brothers (${fmt(seoRate)}/mo)`
+        : `${brandName.replace(" Only", "")} · Local York SEO, schema & monthly reporting`;
 
     const gadsM1Sub =
       currentBrand === "both"
-        ? `${fmt(t.gadsM1PerSite)} Beds To Go + ${fmt(t.gadsM1PerSite)} Billion Brothers (account setup, GMC feeds, launch + M1)`
-        : `${fmt(t.gadsM1PerSite)} account setup, product feed sync, campaign launch + Month 1 management`;
+        ? `Per website (${fmt(gadsM1Rate)} BTG / ${fmt(gadsM1Rate)} BB) · Account setup, GMC feeds & launch`
+        : `${brandName.replace(" Only", "")} · Account setup, product feed sync & Month 1 launch`;
 
     const gadsM24Sub =
       currentBrand === "both"
-        ? `${fmt(t.gadsM24PerSiteMo)}/mo per website across Months 2, 3 & 4 (weekly pruning, bid tuning & A/B testing)`
-        : `${fmt(t.gadsM24PerSiteMo)}/mo across Months 2, 3 & 4 (weekly pruning, bid tuning & A/B testing)`;
+        ? `Per website across Months 2, 3 & 4 · Weekly pruning, bid tuning & A/B testing`
+        : `${brandName.replace(" Only", "")} across Months 2, 3 & 4 · Weekly optimization`;
 
     const socialDesc = currentBrand === "both" ? t.socialDescBoth : t.socialDescSingle;
 
-    est2Subtitle.textContent = `Ongoing 4-month growth plan · ${brandName}`;
-    est2Total.textContent = fmt(mktTotal4);
+    est2Subtitle.textContent = `Transparent per-service monthly rates · ${brandName}`;
+    est2Total.textContent = `From ${fmt(Math.min(seoRate, socialMo))}/mo`;
     est2Lines.innerHTML =
-      lineHTML("1. SEO Program (Months 1–4 / 120 Days)", seoSub, `${fmt(seoMo)} / mo`, `${fmt(seoTotal4)} for 4 mos`) +
-      lineHTML("2a. Google Ads — Month 1 (Setup + Launch)", gadsM1Sub, fmt(gadsM1), "Paid in Month 1 only") +
-      lineHTML("2b. Google Ads — Months 2–4 (Last 3 Mos)", gadsM24Sub, `${fmt(gadsM24Mo)} / mo`, `${fmt(gadsM24Mo * 3)} for 3 mos`) +
-      lineHTML("3. Meta & TikTok Content, Bulk & AI Videos + Ads", socialDesc, `${fmt(socialMo)} / mo`, `${fmt(socialTotal4)} for 4 mos`);
+      lineHTML(
+        "1. SEO Program (Months 1–4 / 120 Days)",
+        seoSub,
+        `${fmt(seoRate)} / mo`,
+        currentBrand === "both" ? "Per website" : "Single site"
+      ) +
+      lineHTML(
+        "2a. Google Ads — Month 1 (Setup + Launch)",
+        gadsM1Sub,
+        fmt(gadsM1Rate),
+        currentBrand === "both" ? "Per site · Month 1 only" : "Month 1 setup"
+      ) +
+      lineHTML(
+        "2b. Google Ads — Months 2–4 (Ongoing)",
+        gadsM24Sub,
+        `${fmt(gadsM24Rate)} / mo`,
+        currentBrand === "both" ? "Per site · M2–4 drop" : "Months 2–4"
+      ) +
+      lineHTML(
+        "3. Meta & TikTok Content, Bulk & AI Videos + Ads",
+        socialDesc,
+        `${fmt(socialMo)} / mo`,
+        currentBrand === "both" ? "Ongoing sprint · Paid ads" : "Single-brand sprint"
+      );
 
-    est2M1.textContent = fmt(mktM1);
-    est2M24.textContent = `${fmt(mktM24Mo)} / mo`;
-
-    // RECONCILIATION BAR
+    // TRANSPARENT RATE SUMMARY STRIP
     recScopeLabel.textContent = `${brandName} · ${t.shortName}`;
     recEst1.textContent = fmt(sitesSum);
-    recEst2.textContent = fmt(mktTotal4);
-    recGrandTotal.textContent = fmt(sitesSum + mktTotal4);
+    recEst2.textContent =
+      currentBrand === "both"
+        ? `SEO ${fmt(seoRate)}/mo · Ads ${fmt(gadsM1Rate)}→${fmt(gadsM24Rate)}/site · Social ${fmt(socialMo)}/mo`
+        : `SEO ${fmt(seoRate)}/mo · Ads ${fmt(gadsM1Rate)}→${fmt(gadsM24Rate)} · Social ${fmt(socialMo)}/mo`;
+    if (recGrandTotal) {
+      recGrandTotal.textContent = "0% Markup · Direct Ad Spend";
+    }
 
     renderScrollBoard(activeScrollStep);
   }

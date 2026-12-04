@@ -1350,6 +1350,7 @@ button {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
+  gap: 0.75rem;
   margin-bottom: 0.5rem;
   font-size: 0.86rem;
 }
@@ -1649,6 +1650,11 @@ button {
   color: var(--gold);
 }
 
+.estimate-box__price--rate {
+  font-size: clamp(1.55rem, 2.2vw, 1.95rem);
+  white-space: nowrap;
+}
+
 .estimate-box__cap {
   font-size: 0.72rem;
   opacity: 0.8;
@@ -1754,6 +1760,12 @@ button {
   font-size: 2rem;
   font-weight: 700;
   color: var(--navy);
+}
+
+.reconcile-total--badge {
+  font-size: clamp(1.05rem, 1.6vw, 1.32rem);
+  color: var(--olive);
+  letter-spacing: 0.01em;
 }
 
 /* Comparison Table */
