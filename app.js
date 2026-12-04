@@ -274,11 +274,97 @@
   if (skipPreloader) skipPreloader.addEventListener("click", finishPreloader);
   if (replayIntroBtn) {
     replayIntroBtn.addEventListener("click", () => {
+      if (ytPlayer && ytReady && typeof ytPlayer.pauseVideo === "function") {
+        ytPlayer.pauseVideo();
+      }
       window.scrollTo({ top: 0, behavior: "smooth" });
       runPreloader();
     });
   }
   runPreloader();
+
+  /* ========================================================================
+     1b. HERO YOUTUBE PLAYER WITH WELCOME THUMBNAIL (SHOWS ON LOAD & PAUSE)
+     ======================================================================== */
+  const heroYtIframe = document.getElementById("heroYtIframe");
+  const heroVideoOverlay = document.getElementById("heroVideoOverlay");
+  const heroVideoPlayText = document.getElementById("heroVideoPlayText");
+  let ytPlayer = null;
+  let ytReady = false;
+
+  if (heroYtIframe && heroVideoOverlay) {
+    const canUseJsApi = window.location.protocol === "http:" || window.location.protocol === "https:";
+    let pendingPlay = false;
+
+    if (canUseJsApi) {
+      if (!heroYtIframe.src.includes("origin=")) {
+        heroYtIframe.src += `&origin=${encodeURIComponent(window.location.origin)}`;
+      }
+
+      const initYtPlayer = () => {
+        if (ytPlayer || !window.YT || !window.YT.Player) return;
+        ytPlayer = new window.YT.Player("heroYtIframe", {
+          events: {
+            onReady: () => {
+              ytReady = true;
+              if (pendingPlay && typeof ytPlayer.playVideo === "function") {
+                pendingPlay = false;
+                ytPlayer.playVideo();
+              }
+            },
+            onStateChange: (event) => {
+              const st = event.data;
+              if (st === window.YT.PlayerState.PLAYING || st === window.YT.PlayerState.BUFFERING) {
+                heroVideoOverlay.classList.add("is-playing");
+              } else if (st === window.YT.PlayerState.PAUSED) {
+                if (heroVideoPlayText) heroVideoPlayText.textContent = "Resume Briefing";
+                heroVideoOverlay.classList.remove("is-playing");
+              } else if (st === window.YT.PlayerState.ENDED) {
+                if (heroVideoPlayText) heroVideoPlayText.textContent = "Replay Briefing";
+                heroVideoOverlay.classList.remove("is-playing");
+              }
+            },
+          },
+        });
+      };
+
+      if (window.YT && window.YT.Player) {
+        initYtPlayer();
+      } else {
+        const prevReady = window.onYouTubeIframeAPIReady;
+        window.onYouTubeIframeAPIReady = () => {
+          if (typeof prevReady === "function") prevReady();
+          initYtPlayer();
+        };
+        const ytTag = document.createElement("script");
+        ytTag.src = "https://www.youtube.com/iframe_api";
+        ytTag.async = true;
+        document.head.appendChild(ytTag);
+      }
+    }
+
+    heroVideoOverlay.addEventListener("click", () => {
+      heroVideoOverlay.classList.add("is-playing");
+      if (ytPlayer && ytReady && typeof ytPlayer.playVideo === "function") {
+        ytPlayer.playVideo();
+        return;
+      }
+      if (canUseJsApi) {
+        pendingPlay = true;
+        setTimeout(() => {
+          if (pendingPlay && !ytReady) {
+            pendingPlay = false;
+            heroYtIframe.src =
+              "https://www.youtube.com/embed/4YkTBpikLgc?enablejsapi=1&autoplay=1&rel=0&modestbranding=1&playsinline=1&origin=" +
+              encodeURIComponent(window.location.origin);
+          }
+        }, 900);
+      } else {
+        heroYtIframe.src =
+          "https://www.youtube.com/embed/4YkTBpikLgc?enablejsapi=1&autoplay=1&rel=0&modestbranding=1&playsinline=1";
+      }
+    });
+  }
 
   /* ========================================================================
      2. MOBILE & TABLET BURGER MENU DRAWER (< 1024px)

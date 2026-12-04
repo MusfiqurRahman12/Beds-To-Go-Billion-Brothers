@@ -136,13 +136,21 @@
                 </div>
                 <div class="hero-video-embed">
                   <iframe
-                    src="https://www.youtube.com/embed/4YkTBpikLgc?rel=0&amp;modestbranding=1&amp;playsinline=1"
+                    id="heroYtIframe"
+                    src="https://www.youtube.com/embed/4YkTBpikLgc?enablejsapi=1&amp;rel=0&amp;modestbranding=1&amp;playsinline=1"
                     title="Beds To Go and Billion Brothers Executive Proposal Summary"
                     loading="eager"
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                     referrerpolicy="strict-origin-when-cross-origin"
                     allowfullscreen
                   ></iframe>
+                  <button id="heroVideoOverlay" class="hero-video-overlay" type="button" aria-label="Play Executive Summary Video">
+                    <img src="assets/video-welcome-thumb.jpg" alt="Beds To Go and Billion Brothers Welcome Thumbnail" class="hero-video-thumb" />
+                    <span class="hero-video-play" aria-hidden="true">
+                      <span class="hero-video-play__tri"></span>
+                      <span id="heroVideoPlayText">Play Briefing &middot; 2:24</span>
+                    </span>
+                  </button>
                 </div>
               </div>
             </div>
