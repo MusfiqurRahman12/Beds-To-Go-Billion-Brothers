@@ -689,10 +689,158 @@ button {
   color: var(--muted);
 }
 
+/* Hero YouTube Video Stage with Looping Animated Border */
+.hero-video-stage {
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+}
+
+.hero-video-border {
+  position: relative;
+  padding: 3px;
+  border-radius: calc(var(--radius-lg) + 3px);
+  overflow: hidden;
+  background: var(--navy);
+  box-shadow: 0 24px 58px rgba(15, 23, 42, 0.22);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  max-width: 100%;
+}
+
+.hero-video-border:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 28px 66px rgba(22, 33, 58, 0.28);
+}
+
+.hero-video-border::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 200%;
+  aspect-ratio: 1 / 1;
+  background: conic-gradient(
+    from 0deg,
+    rgba(201, 162, 75, 0.14) 0deg,
+    var(--gold) 55deg,
+    #f7e8bd 88deg,
+    var(--cognac) 135deg,
+    rgba(22, 33, 58, 0.25) 205deg,
+    var(--gold) 280deg,
+    rgba(201, 162, 75, 0.14) 360deg
+  );
+  animation: heroBorderLoop 5.5s linear infinite;
+  z-index: 0;
+}
+
+.hero-video-border::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 18px rgba(201, 162, 75, 0.22);
+  pointer-events: none;
+  z-index: 2;
+}
+
+@keyframes heroBorderLoop {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+.hero-video-inner {
+  position: relative;
+  z-index: 1;
+  background: var(--navy-deep);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.hero-video-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.85rem;
+  padding: 0.72rem 1.05rem;
+  background: linear-gradient(90deg, rgba(22, 33, 58, 0.98), rgba(15, 23, 42, 0.98));
+  border-bottom: 1px solid rgba(201, 162, 75, 0.24);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cream);
+}
+
+.hero-video-bar__left {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.hero-video-bar__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gold);
+  flex-shrink: 0;
+  box-shadow: 0 0 10px rgba(201, 162, 75, 0.85);
+}
+
+.hero-video-bar__link {
+  color: var(--gold);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  transition: color 0.25s ease;
+}
+
+.hero-video-bar__link:hover {
+  color: var(--cream);
+}
+
+.hero-video-embed {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #0b1120;
+}
+
+.hero-video-embed iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.hero-video-note {
+  margin: 0.85rem 0.25rem 0;
+  font-size: 0.83rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.hero-video-note strong {
+  color: var(--navy);
+}
+
 /* Dual Website Showcase Cards */
 .dual-preview {
   display: grid;
-  gap: 1.15rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: 2.75rem;
+}
+
+.dual-preview > * {
+  min-width: 0;
 }
 
 .store-card {
@@ -1747,6 +1895,7 @@ button {
    ========================================================================== */
 @media (max-width: 1023px) {
   .hero-grid,
+  .dual-preview,
   .spec-grid,
   .shared-strip,
   .video-layout,
@@ -1777,6 +1926,16 @@ button {
 
   .hero {
     padding: 2.5rem 0 3rem;
+  }
+
+  .hero-video-bar {
+    padding: 0.62rem 0.85rem;
+    font-size: 0.66rem;
+  }
+
+  .dual-preview {
+    margin-top: 2rem;
+    gap: 1.1rem;
   }
 
   .hero__metrics {
